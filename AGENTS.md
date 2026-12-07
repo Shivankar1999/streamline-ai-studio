@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- AI chat streams via server route src/routes/api/chat.ts (plain-text chunks); client reads with fetch reader. Why: streams can't return from server functions.
+- i18n is a typed in-house dictionary in src/lib/i18n.ts (next-intl is Next.js-only; this stack is TanStack Start). RTL locales set html dir.
+- Client state lives in zustand (src/stores), persisted with skipHydration and rehydrated in an effect to avoid SSR mismatches.
